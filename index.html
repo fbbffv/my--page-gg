@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سَبِّحِ اسْمَ رَبِّكَ الْأَعْلَى — مَجَلَّةُ التَّدَبُّرِ الْقُرْآنِيِّ</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:        #1a1410;
+    --parchment:  #f7f3ec;
+    --gold:       #b8860b;
+    --gold-light: #d4a843;
+    --gold-pale:  #f5e8c0;
+    --moss:       #3d5a3e;
+    --moss-light: #c8d8c9;
+    --border:     #d8cbb0;
+    --muted:      #6b5e4e;
+    --white:      #ffffff;
+    --shadow:     rgba(26,20,16,0.10);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+    font-size: 18px;
+    line-height: 1.9;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--ink);
+    color: var(--parchment);
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+  .site-logo {
+    font-family: 'Amiri', serif;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    letter-spacing: 0.03em;
+  }
+  .site-nav {
+    display: flex;
+    gap: 1.5rem;
+  }
+  .site-nav a {
+    color: var(--parchment);
+    text-decoration: none;
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    font-size: 0.85rem;
+    opacity: 0.75;
+    transition: opacity 0.2s;
+  }
+  .site-nav a:hover { opacity: 1; color: var(--gold-light); }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(160deg, #1a1410 0%, #2c2016 55%, #3d2e18 100%);
+    color: var(--parchment);
+    text-align: center;
+    padding: 5rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(184,134,11,0.18) 0%, transparent 70%);
+  }
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    font-size: 0.78rem;
+    padding: 0.3rem 1.1rem;
+    border-radius: 2px;
+    letter-spacing: 0.08em;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  .hero-ayah {
+    font-family: 'Amiri', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: var(--gold-light);
+    margin-bottom: 1rem;
+    line-height: 1.5;
+    position: relative;
+    text-shadow: 0 2px 20px rgba(184,134,11,0.3);
+  }
+  .hero-sub {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    font-size: 1rem;
+    opacity: 0.65;
+    position: relative;
+  }
+  .hero-author {
+    margin-top: 2rem;
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    font-size: 0.88rem;
+    color: var(--gold-pale);
+    opacity: 0.8;
+    position: relative;
+  }
+
+  /* ── LAYOUT ── */
+  .page-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  /* ── TOC SIDEBAR ── */
+  .toc-sidebar {
+    position: sticky;
+    top: 80px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 12px var(--shadow);
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+  }
+  .toc-sidebar::-webkit-scrollbar { width: 4px; }
+  .toc-sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  .toc-title {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 0.6rem;
+    margin-bottom: 1rem;
+  }
+  .toc-list { list-style: none; }
+  .toc-list li { margin-bottom: 0.1rem; }
+  .toc-list a {
+    display: block;
+    padding: 0.35rem 0.6rem;
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    font-size: 0.82rem;
+    color: var(--muted);
+    text-decoration: none;
+    border-radius: 3px;
+    transition: all 0.2s;
+    border-right: 2px solid transparent;
+  }
+  .toc-list a:hover,
+  .toc-list a.active {
+    background: var(--gold-pale);
+    color: var(--gold);
+    border-right-color: var(--gold);
+  }
+  .toc-list .toc-sub a {
+    font-size: 0.76rem;
+    padding-right: 1.2rem;
+    opacity: 0.85;
+  }
+
+  /* ── MAIN CONTENT ── */
+  .main-content { min-width: 0; }
+
+  /* ── ARTICLE BODY ── */
+  .article-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 3rem;
+    margin-bottom: 2.5rem;
+    box-shadow: 0 2px 12px var(--shadow);
+  }
+
+  .section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+  .section-eyebrow::before {
+    content: '';
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: var(--gold);
+  }
+
+  h2.section-title {
+    font-family: 'Amiri', serif;
+    font-size: 1.9rem;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    line-height: 1.4;
+    border-right: 4px solid var(--gold);
+    padding-right: 0.8rem;
+  }
+
+  h3.sub-title {
+    font-family: 'Amiri', serif;
+    font-size: 1.35rem;
+    color: var(--moss);
+    margin: 2rem 0 0.8rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px dashed var(--border);
+  }
+
+  h4.micro-title {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--gold);
+    margin: 1.5rem 0 0.4rem;
+  }
+
+  .article-body p {
+    margin-bottom: 1.2rem;
+    color: #2a221a;
+  }
+
+  .ayah-block {
+    background: linear-gradient(135deg, var(--ink) 0%, #2c2016 100%);
+    color: var(--gold-light);
+    font-family: 'Amiri', serif;
+    font-size: 1.8rem;
+    text-align: center;
+    padding: 1.5rem 2rem;
+    border-radius: 4px;
+    margin: 1.5rem 0;
+    line-height: 2;
+    box-shadow: 0 4px 20px rgba(26,20,16,0.15);
+    position: relative;
+  }
+  .ayah-block::before, .ayah-block::after {
+    content: '❧';
+    color: var(--gold);
+    font-size: 0.9rem;
+    position: absolute;
+    top: 0.6rem;
+  }
+  .ayah-block::before { right: 1rem; }
+  .ayah-block::after  { left: 1rem; transform: scaleX(-1); }
+
+  .ornament {
+    text-align: center;
+    color: var(--gold);
+    font-size: 1.1rem;
+    margin: 2rem 0;
+    letter-spacing: 0.5em;
+    opacity: 0.6;
+  }
+
+  .highlight-box {
+    background: var(--gold-pale);
+    border-right: 4px solid var(--gold);
+    padding: 1rem 1.2rem;
+    border-radius: 0 4px 4px 0;
+    margin: 1.2rem 0;
+    font-family: 'Amiri', serif;
+    font-size: 1.1rem;
+  }
+
+  .green-box {
+    background: var(--moss-light);
+    border-right: 4px solid var(--moss);
+    padding: 1rem 1.2rem;
+    border-radius: 0 4px 4px 0;
+    margin: 1.2rem 0;
+  }
+
+  /* Analysis section cards */
+  .analysis-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1.2rem 0;
+  }
+  @media (max-width: 700px) { .analysis-grid { grid-template-columns: 1fr; } }
+
+  .mini-card {
+    background: var(--parchment);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1rem;
+  }
+  .mini-card-label {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.4rem;
+  }
+
+  /* I'rab table */
+  .irab-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    margin: 1rem 0;
+  }
+  .irab-table th {
+    background: var(--ink);
+    color: var(--gold-light);
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    font-weight: 600;
+    font-size: 0.8rem;
+    padding: 0.6rem 0.8rem;
+    text-align: right;
+  }
+  .irab-table td {
+    padding: 0.55rem 0.8rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .irab-table tr:nth-child(even) td { background: var(--parchment); }
+  .irab-table .word-col {
+    font-family: 'Amiri', serif;
+    font-size: 1.15rem;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+
+  /* Tag chips */
+  .tag-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.8rem 0; }
+  .tag {
+    background: var(--parchment);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 0.2rem 0.7rem;
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+  .tag.gold { background: var(--gold-pale); border-color: var(--gold); color: var(--gold); }
+  .tag.green { background: var(--moss-light); border-color: var(--moss); color: var(--moss); }
+
+  /* Author bio */
+  .author-bio {
+    background: var(--ink);
+    color: var(--parchment);
+    border-radius: 4px;
+    padding: 2rem;
+    margin-top: 2.5rem;
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+  }
+  .author-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Amiri', serif;
+    font-size: 1.5rem;
+    color: var(--ink);
+  }
+  .author-name {
+    font-family: 'Amiri', serif;
+    font-size: 1.2rem;
+    color: var(--gold-light);
+    margin-bottom: 0.3rem;
+  }
+  .author-desc {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    font-size: 0.85rem;
+    opacity: 0.75;
+    line-height: 1.7;
+  }
+
+  /* Progress bar */
+  .reading-bar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 0%;
+    height: 3px;
+    background: var(--gold);
+    z-index: 200;
+    transition: width 0.1s linear;
+  }
+
+  /* Divider */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 2rem 0;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .page-wrap { grid-template-columns: 1fr; }
+    .toc-sidebar { position: static; max-height: none; }
+    .article-card { padding: 1.5rem; }
+  }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(16px); transition: all 0.5s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* Print margin for long article text lines */
+  .article-text-body { max-width: 68ch; }
+</style>
+</head>
+<body>
+
+<div class="reading-bar" id="readingBar"></div>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="site-logo">مَجَلَّةُ التَّدَبُّرِ الْقُرْآنِيِّ</div>
+  <nav class="site-nav">
+    <a href="#">الرَّئِيسِيَّة</a>
+    <a href="#">الْمَقَالَات</a>
+    <a href="#">عُلُومُ الْقُرْآن</a>
+    <a href="#">عَنِّا</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">سُورَةُ الْأَعْلَى — تَدَبُّرٌ وَتَحْلِيل</div>
+  <div class="hero-ayah">﴿ سَبِّحِ اسْمَ رَبِّكَ الْأَعْلَى ﴾</div>
+  <div class="hero-sub">حِينَ يَرْتَفِعُ الْقَلْبُ إِلَى الْأَعْلَى</div>
+  <div class="hero-author">✍️ الشَّيْخُ عَلِيّ خَلِيل عَبَّاس السَّلْجُوقِي التُّرْكَمَانِي الليلاني</div>
+</section>
+
+<!-- PAGE WRAP -->
+<div class="page-wrap">
+
+  <!-- TOC SIDEBAR -->
+  <aside class="toc-sidebar" id="tocSidebar">
+    <div class="toc-title">فِهْرِسُ الْمَقَال</div>
+    <ul class="toc-list" id="tocList">
+      <li><a href="#article-text">📖 نَصُّ الْمَقَال</a></li>
+      <li><a href="#balagha">🌺 الْجَانِبُ الْبَلَاغِيُّ</a></li>
+      <li class="toc-sub"><a href="#balagha-daqiq">الْبَلَاغَةُ الدَّقِيقَة</a></li>
+      <li><a href="#lughawi">📚 الْجَانِبُ اللُّغَوِيّ</a></li>
+      <li class="toc-sub"><a href="#qiraat">الْقِرَاءَاتُ الْمُتَنَوِّعَة</a></li>
+      <li class="toc-sub"><a href="#sarf">الصَّرْف</a></li>
+      <li><a href="#mushtarak">🔤 الْمُشْتَرَكُ اللَّفْظِيّ</a></li>
+      <li><a href="#furuq">⚖️ الْفُرُوقُ اللُّغَوِيَّة</a></li>
+      <li class="toc-sub"><a href="#furuq-mu3jam">الْفُرُوقُ الْمُعْجَمِيَّة</a></li>
+      <li><a href="#adabi">✨ الْجَانِبُ الْأَدَبِيّ</a></li>
+      <li><a href="#idah">💡 الْإِيضَاحُ اللُّغَوِيُّ وَالْبَلَاغِيّ</a></li>
+      <li><a href="#siyaq">🔗 تَرَابُطُ السِّيَاقَات</a></li>
+      <li><a href="#nawu">📋 نَوْعُ الْآيَة</a></li>
+      <li><a href="#hukm">⚖️ الْحُكْمُ الشَّرْعِيّ</a></li>
+      <li><a href="#irab">🔬 إِعْرَابُ الْآيَات</a></li>
+      <li><a href="#nafsiyy">🌱 التَّدَبُّرُ النَّفْسِيُّ وَالتَّرْبَوِيّ</a></li>
+      <li><a href="#author">👤 نَبْذَةٌ عَنِ الْمُؤَلِّف</a></li>
+    </ul>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <!-- ══ 1. ARTICLE TEXT ══ -->
+    <article class="article-card reveal" id="article-text">
+      <div class="section-eyebrow">نَصُّ الْمَقَال</div>
+      <h2 class="section-title">✨ حِينَ يَرْتَفِعُ الْقَلْبُ إِلَى الْأَعْلَى ✨</h2>
+      <div class="article-body">
+
+        <div class="ayah-block">﴿ سَبِّحِ اسْمَ رَبِّكَ الْأَعْلَى ﴾</div>
+
+        <p>لَيْسَتْ هَذِهِ الْآيَةُ مُجَرَّدَ أَمْرٍ بِالذِّكْرِ، وَلَيْسَتْ مُجَرَّدَ دَعْوَةٍ إِلَى تَحْرِيكِ اللِّسَانِ بِكَلِمَاتِ التَّسْبِيحِ، بَلْ هِيَ نِدَاءٌ رَبَّانِيٌّ عَظِيمٌ يَرْفَعُ الْإِنْسَانَ مِنْ ضِيقِ الْأَرْضِ إِلَى سَعَةِ السَّمَاءِ، وَمِنْ أَسْرِ الْمَادَّةِ إِلَى رِحَابِ الْمَعْرِفَةِ بِاللَّهِ.</p>
+
+        <p>إِنَّهَا تَبْدَأُ بِكَلِمَةِ: ﴿ سَبِّحْ ﴾.</p>
+
+        <p>أَيْ نَزِّهْ... عَظِّمْ... مَجِّدْ... أَبْعِدْ عَنْ رَبِّكَ كُلَّ نَقْصٍ، وَكُلَّ عَيْبٍ، وَكُلَّ شَبِيهٍ، وَكُلَّ مَثِيلٍ.</p>
+
+        <p>سَبِّحْهُ فِي ذَاتِهِ... سَبِّحْهُ فِي أَسْمَائِهِ... سَبِّحْهُ فِي صِفَاتِهِ... سَبِّحْهُ فِي أَفْعَالِهِ... سَبِّحْهُ فِي شَرْعِهِ... سَبِّحْهُ فِي قَضَائِهِ وَقَدَرِهِ...</p>
+
+        <p>فَاللَّهُ سُبْحَانَهُ لَيْسَ كَمِثْلِهِ شَيْءٌ.</p>
+
+        <div class="highlight-box">﴿ لَيْسَ كَمِثْلِهِ شَيْءٌ وَهُوَ السَّمِيعُ الْبَصِيرُ ﴾</div>
+
+        <p>فَكُلَّمَا ازْدَادَ الْعَبْدُ مَعْرِفَةً بِاللَّهِ ازْدَادَ تَسْبِيحاً لِلَّهِ. وَكُلَّمَا ازْدَادَ عِلْماً بِأَسْمَاءِ اللَّهِ الْحُسْنَى ازْدَادَ تَعْظِيماً لِلَّهِ. لِأَنَّ التَّسْبِيحَ الْحَقِيقِيَّ لَا يَصْدُرُ مِنْ لِسَانٍ فَقَطْ، بَلْ مِنْ قَلْبٍ عَرَفَ رَبَّهُ.</p>
+
+        <div class="ornament">✦ ✦ ✦</div>
+
+        <p>وَلَمْ يَقُلْ سُبْحَانَهُ: "سَبِّحْ رَبَّكَ" فَحَسْبُ... بَلْ قَالَ:</p>
+
+        <div class="ayah-block">﴿ سَبِّحِ اسْمَ رَبِّكَ الْأَعْلَى ﴾</div>
+
+        <p>وَكَأَنَّ الْآيَةَ تُشِيرُ إِلَى تَعْظِيمِ أَسْمَاءِ اللَّهِ كُلِّهَا.</p>
+
+        <p>الرَّحْمَنُ... الرَّحِيمُ... الْمَلِكُ... الْقُدُّوسُ... السَّلَامُ... الْمُؤْمِنُ... الْعَزِيزُ... الْحَكِيمُ... اللَّطِيفُ... الْخَبِيرُ...</p>
+
+        <p>فَكُلُّ اسْمٍ مِنْهَا بَابٌ مِنْ أَبْوَابِ الْمَعْرِفَةِ بِاللَّهِ. وَكُلُّ اسْمٍ مِنْهَا نُورٌ يَهْدِي الْقَلْبَ. وَكُلُّ اسْمٍ مِنْهَا يَصْنَعُ أَثَراً فِي الْحَيَاةِ.</p>
+
+        <div class="analysis-grid">
+          <div class="mini-card">
+            <div class="mini-card-label">الرَّزَّاق</div>
+            إِذَا عَرَفْتَ أَنَّهُ الرَّزَّاقُ اطْمَأَنَّ قَلْبُكَ.
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-label">الْحَكِيم</div>
+            وَإِذَا عَرَفْتَ أَنَّهُ الْحَكِيمُ رَضِيتَ بِقَضَائِهِ.
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-label">الْغَفُور</div>
+            وَإِذَا عَرَفْتَ أَنَّهُ الْغَفُورُ رَجَوْتَ رَحْمَتَهُ.
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-label">الشَّدِيدُ الْعِقَاب</div>
+            وَإِذَا عَرَفْتَ أَنَّهُ الشَّدِيدُ الْعِقَابِ خِفْتَ مَعْصِيَتَهُ.
+          </div>
+        </div>
+
+        <p>وَلِهَذَا كَانَ مِنْ أَعْظَمِ أَنْوَاعِ التَّسْبِيحِ أَنْ تُعَرِّفَ النَّاسَ بِرَبِّهِمْ، وَأَنْ تَدُلَّهُمْ عَلَى أَسْمَائِهِ وَصِفَاتِهِ، وَأَنْ تُخْرِجَهُمْ مِنْ عِبَادَةِ الْخَلْقِ إِلَى عِبَادَةِ الْخَالِقِ. فَالدَّعْوَةُ إِلَى اللَّهِ فِي حَقِيقَتِهَا دَعْوَةٌ إِلَى مَعْرِفَةِ اللَّهِ.</p>
+
+        <div class="ornament">✦ ✦ ✦</div>
+
+        <p>ثُمَّ تَأْتِي الْآيَاتُ بَعْدَ ذَلِكَ لِتَعْرِضَ قِصَّةَ الْوُجُودِ كُلِّهِ فِي كَلِمَاتٍ مَعْدُودَاتٍ:</p>
+
+        <div class="ayah-block">﴿ الَّذِي خَلَقَ فَسَوَّى ﴾</div>
+
+        <p>خَلَقَ الْكَوْنَ كُلَّهُ... خَلَقَ الْمَجَرَّاتِ... خَلَقَ النُّجُومَ... خَلَقَ الْجِبَالَ... خَلَقَ الْبِحَارَ... خَلَقَ الْإِنْسَانَ... ثُمَّ سَوَّى.</p>
+
+        <p>سَوَّى الْعَيْنَ فِي مَوْضِعِهَا. سَوَّى الْقَلْبَ فِي مَكَانِهِ. سَوَّى الْعِظَامَ وَالْمَفَاصِلَ وَالْأَعْصَابَ. سَوَّى قَوَانِينَ الْكَوْنِ كُلِّهَا. فَلَا خَلَلَ... وَلَا اضْطِرَابَ... وَلَا فَوْضَى...</p>
+
+        <div class="highlight-box">﴿ صُنْعَ اللَّهِ الَّذِي أَتْقَنَ كُلَّ شَيْءٍ ﴾</div>
+
+        <p>التَّسْوِيَةُ هُنَا مَشْهَدٌ مِنَ الْإِتْقَانِ الْإِلَهِيِّ الْمَهِيبِ.</p>
+
+        <div class="ornament">✦ ✦ ✦</div>
+
+        <div class="ayah-block">﴿ وَالَّذِي قَدَّرَ فَهَدَى ﴾</div>
+
+        <p>قَدَّرَ الْأَرْزَاقَ. قَدَّرَ الْآجَالَ. قَدَّرَ الْأَعْمَارَ. قَدَّرَ السَّعَادَةَ وَالشَّقَاءَ. قَدَّرَ مَوَاقِعَ النُّجُومِ. قَدَّرَ سُقُوطَ الْمَطَرِ. قَدَّرَ نُمُوَّ الْبُذُورِ. قَدَّرَ حَرَكَةَ الذَّرَّةِ. بَلْ قَدَّرَ أَنْفَاسَكَ الَّتِي تَتَرَدَّدُ فِي صَدْرِكَ الْآنَ.</p>
+
+        <p>ثُمَّ هَدَى. هَدَى الطَّيْرَ إِلَى أَعْشَاشِهَا. هَدَى النَّحْلَ إِلَى خَلَايَاهَا. هَدَى الطِّفْلَ إِلَى ثَدْيِ أُمِّهِ. هَدَى الْمُؤْمِنَ إِلَى الْإِيمَانِ. هَدَى الْقُلُوبَ إِلَى خَالِقِهَا. كُلُّ شَيْءٍ يَمْشِي وَفْقَ قَدَرٍ. كُلُّ شَيْءٍ يَتَحَرَّكُ وَفْقَ هِدَايَةٍ.</p>
+
+        <div class="ornament">✦ ✦ ✦</div>
+
+        <div class="ayah-block">﴿ وَالَّذِي أَخْرَجَ الْمَرْعَى ﴾</div>
+
+        <p>تَأَمَّلْ هَذِهِ الْكَلِمَةَ: أَخْرَجَ. كَأَنَّ النَّبَاتَ كَانَ مُخْتَبِئاً فِي أَعْمَاقِ التُّرَابِ. ثُمَّ جَاءَتِ الْقُدْرَةُ الْإِلَهِيَّةُ فَأَخْرَجَتْهُ.</p>
+
+        <p>بَذْرَةٌ صَغِيرَةٌ. ثُمَّ جُذُورٌ. ثُمَّ سَاقٌ. ثُمَّ أَوْرَاقٌ. ثُمَّ خُضْرَةٌ تَمْلَأُ الْأَرْضَ. ثُمَّ بَرَاعِمُ. ثُمَّ أَزْهَارٌ. ثُمَّ ثِمَارٌ. ثُمَّ حُقُولٌ تَهْتَزُّ بِالْحَيَاةِ. ثُمَّ مُرُوجٌ خَضْرَاءُ تَسُرُّ النَّاظِرِينَ. ثُمَّ أَغْصَانٌ تَتَرَاقَصُ مَعَ النَّسِيمِ. ثُمَّ عِطْرٌ يَمْلَأُ الْأَجْوَاءَ. ثُمَّ جَمَالٌ يَبْهَرُ الْعُيُونَ.</p>
+
+        <p>سُبْحَانَ مَنْ أَخْرَجَ الْحَيَاةَ مِنْ قَلْبِ التُّرَابِ الْمَيِّتِ.</p>
+
+        <div class="ornament">✦ ✦ ✦</div>
+
+        <p>لَكِنَّ الْقِصَّةَ لَا تَتَوَقَّفُ هُنَا. فَالدُّنْيَا لَيْسَتْ دَارَ بَقَاءٍ. وَالرَّبِيعُ لَا يَدُومُ. وَالْخُضْرَةُ لَا تَسْتَمِرُّ. لِذَلِكَ قَالَ سُبْحَانَهُ:</p>
+
+        <div class="ayah-block">﴿ فَجَعَلَهُ غُثَاءً أَحْوَى ﴾</div>
+
+        <p>أَمْسِ كَانَ أَخْضَرَ. وَالْيَوْمَ يَابِسٌ. أَمْسِ كَانَ نَضِراً. وَالْيَوْمَ حُطَاماً. أَمْسِ كَانَتِ الْأَعْيُنُ تَتَعَلَّقُ بِجَمَالِهِ. وَالْيَوْمَ تَذْرُوهُ الرِّيَاحُ.</p>
+
+        <p>أَوْرَاقٌ مُتَسَاقِطَةٌ. أَعْوَادٌ جَافَّةٌ. بَقَايَا نَبَاتٍ ذَابِلٍ. ذَلِكَ هُوَ مَصِيرُ الدُّنْيَا كُلِّهَا. وَذَلِكَ هُوَ مَصِيرُ الشَّبَابِ. وَمَصِيرُ الْقُوَّةِ. وَمَصِيرُ الْمَالِ. وَمَصِيرُ الْجَاهِ. وَمَصِيرُ السُّلْطَانِ. فَمَا أَسْرَعَ مَا يَتَحَوَّلُ الْمَرْعَى الْأَخْضَرُ إِلَى غُثَاءٍ. وَمَا أَسْرَعَ مَا تَتَحَوَّلُ الزِّينَةُ إِلَى تُرَابٍ.</p>
+
+        <div class="ornament">✦ ✦ ✦</div>
+
+        <p>وَالْعَجِيبُ أَنَّ هَذِهِ الْقِصَّةَ لَيْسَتْ قِصَّةَ النَّبَاتِ فَقَطْ. إِنَّهَا قِصَّةُ الْإِنْسَانِ. يُولَدُ ضَعِيفاً. ثُمَّ يَنْمُو. ثُمَّ يَقْوَى. ثُمَّ يَضْعُفُ. ثُمَّ يَعُودُ إِلَى التُّرَابِ.</p>
+
+        <p>وَهِيَ قِصَّةُ الْأُمَمِ. وَهِيَ قِصَّةُ الْحَضَارَاتِ. وَهِيَ قِصَّةُ الْمُلُوكِ. وَهِيَ قِصَّةُ الدُّنْيَا كُلِّهَا.</p>
+
+        <p>وَلِهَذَا بَدَأَ السُّورَةَ بِالتَّسْبِيحِ. وَانْتَهَى الْمَشْهَدُ بِتَقَلُّبِ الْحَيَاةِ. حَتَّى يَبْقَى الْقَلْبُ مُعَلَّقاً بِمَنْ لَا يَتَغَيَّرُ. بِمَنْ لَا يَفْنَى. بِمَنْ لَا يَذْبُلُ. بِمَنْ لَا يَشِيخُ. بِمَنْ لَا يَزُولُ مُلْكُهُ.</p>
+
+        <div class="highlight-box" style="text-align:center; font-size:1.2rem;">
+          اللَّهُ الْأَعْلَى. اللَّهُ الْأَعْظَمُ. اللَّهُ الْحَيُّ الْقَيُّومُ.<br>
+          اللَّهُ الْأَوَّلُ وَالْآخِرُ. اللَّهُ الظَّاهِرُ وَالْبَاطِنُ.
+        </div>
+
+        <div class="ornament">✦ ✦ ✦</div>
+
+        <p>فَإِذَا رَأَيْتَ السَّمَاءَ فَسَبِّحْ. وَإِذَا رَأَيْتَ الْجِبَالَ فَسَبِّحْ. وَإِذَا رَأَيْتَ الزُّهُورَ فَسَبِّحْ. وَإِذَا رَأَيْتَ مَوْلُوداً جَدِيداً فَسَبِّحْ. وَإِذَا رَأَيْتَ شَيْباً يَكْسُو الرُّؤُوسَ فَسَبِّحْ. وَإِذَا رَأَيْتَ رَبِيعاً يُزْهِرُ ثُمَّ خَرِيفاً يَذْبُلُ فَسَبِّحْ.</p>
+
+        <p>فَكُلُّ شَيْءٍ فِي الْكَوْنِ يَقُولُ لَكَ:</p>
+
+        <div class="ayah-block">﴿ سَبِّحِ اسْمَ رَبِّكَ الْأَعْلَى ﴾</div>
+
+        <div class="ornament">✦ ✦ ✦</div>
+
+      </div>
+    </article>
+
+    <!-- ══ 2. BALAGHA ══ -->
+    <section class="article-card reveal" id="balagha">
+      <div class="section-eyebrow">تَحْلِيلٌ بَلَاغِيّ</div>
+      <h2 class="section-title">🌺 الْجَانِبُ الْبَلَاغِيُّ</h2>
+      <div class="article-body">
+
+        <h3 class="sub-title">أَوَّلاً: الْأَمْرُ وَدَلَالَتُهُ — ﴿ سَبِّحْ ﴾</h3>
+        <p>الصِّيغَةُ فِعْلُ أَمْرٍ، وَالْأَمْرُ هُنَا لَيْسَ مُجَرَّدَ طَلَبٍ بَلْ هُوَ <strong>أَمْرٌ تَكْلِيفِيٌّ عِبَادِيٌّ</strong> يُفِيدُ الْوُجُوبَ فِي أَصْلِهِ، وَيَشْمَلُ التَّسْبِيحَ بِاللِّسَانِ وَالْقَلْبِ وَالْجَوَارِحِ. وَهَذِهِ الصِّيغَةُ الْمُخْتَزَلَةُ تَحْمِلُ زَخْماً دَلَالِيًّا غَنِيًّا.</p>
+
+        <h3 class="sub-title">ثَانِياً: الِالْتِفَاتُ</h3>
+        <p>مِنْ أَبْرَزِ الظَّوَاهِرِ الْبَلَاغِيَّةِ فِي السُّورَةِ التَّحَوُّلُ مِنَ الْغَيْبَةِ ﴿ الَّذِي خَلَقَ ﴾ إِلَى الْخِطَابِ الْمُبَاشِرِ ﴿ سَبِّحِ ﴾، وَهَذَا مَا يُسَمِّيهِ عُلَمَاءُ الْبَلَاغَةِ <strong>الِالْتِفَاتَ</strong>، وَغَايَتُهُ تَجْدِيدُ انْتِبَاهِ الْمُخَاطَبِ وَإِشَارَتُهُ إِلَى تَشَرُّفِهِ بِالنِّدَاءِ الْإِلَهِيِّ الْمُبَاشِرِ.</p>
+
+        <h3 class="sub-title">ثَالِثاً: الطِّبَاقُ</h3>
+        <p>يَتَجَلَّى الطِّبَاقُ فِي تَقَابُلَاتٍ بَدِيعِيَّةٍ مُتَعَدِّدَةٍ:</p>
+        <div class="analysis-grid">
+          <div class="mini-card"><div class="mini-card-label">طِبَاقٌ ١</div>﴿ أَخْرَجَ الْمَرْعَى ﴾ ↔ ﴿ فَجَعَلَهُ غُثَاءً ﴾ — الْإِخْرَاجُ وَالْفَنَاء</div>
+          <div class="mini-card"><div class="mini-card-label">طِبَاقٌ ٢</div>﴿ خَلَقَ ﴾ ↔ ﴿ غُثَاءً أَحْوَى ﴾ — الْخَلْقُ وَالتَّلَاشِي</div>
+          <div class="mini-card"><div class="mini-card-label">طِبَاقٌ ٣</div>الرَّبِيعُ الْمُزْهِرُ ↔ الْخَرِيفُ الذَّابِلُ — مِنْ أَجْمَلِ صُوَرِ الْمَقَال</div>
+          <div class="mini-card"><div class="mini-card-label">طِبَاقٌ ٤</div>ضِيقُ الْأَرْضِ ↔ سَعَةُ السَّمَاءِ — أَسْرُ الْمَادَّةِ ↔ رِحَابُ الْمَعْرِفَة</div>
+        </div>
+
+        <h3 class="sub-title">رَابِعاً: التَّشْبِيهُ الضِّمْنِيُّ</h3>
+        <p>يُوظِّفُ الْمُؤَلِّفُ تَشْبِيهاً ضِمْنِيًّا بَيْنَ دَوْرَةِ النَّبَاتِ وَدَوْرَةِ الْإِنْسَانِ وَالْأُمَمِ؛ فَالنَّبَاتُ يَنْمُو ثُمَّ يَذْبُلُ، وَالْإِنْسَانُ يُولَدُ ثُمَّ يَمُوتُ، وَالْحَضَارَاتُ تَزْدَهِرُ ثُمَّ تَنْهَارُ. وَهَذَا التَّشْبِيهُ قُرْآنِيٌّ أَصِيلٌ يُعَزِّزُ الِاسْتِدْلَالَ الْعَقْلِيَّ.</p>
+
+        <h3 class="sub-title">خَامِساً: الْإِيجَازُ الْقُرْآنِيُّ</h3>
+        <p>﴿ الَّذِي خَلَقَ فَسَوَّى ﴾ — كَلِمَتَانِ تَسْتَوْعِبَانِ قِصَّةَ الْخَلْقِ كُلَّهَا مِنَ الذَّرَّةِ إِلَى الْمَجَرَّةِ. وَهَذَا مِنْ بَلَاغَةِ الْإِيجَازِ الَّتِي هِيَ سِمَةٌ جَوْهَرِيَّةٌ فِي أُسْلُوبِ الْقُرْآنِ الْكَرِيمِ.</p>
+
+        <h3 class="sub-title">سَادِساً: التَّكْرَارُ الْبَلَاغِيُّ</h3>
+        <p>كَرَّرَ الْمُؤَلِّفُ جُمَلَ "سَبِّحْهُ فِي..." وَ"قَدَّرَ... قَدَّرَ..." وَ"هَدَى..." وَ"ثُمَّ..." وَهَذَا التَّكْرَارُ الإِيقَاعِيُّ يُولِّدُ أَثَراً مُتَصَاعِداً فِي النَّفْسِ وَيُرَسِّخُ الْمَعَانِيَ.</p>
+
+        <h3 class="sub-title">سَابِعاً: الِاسْتِفَاضَةُ الزَّجَلِيَّةُ — التَّفْصِيلُ بَعْدَ الْإِجْمَالِ</h3>
+        <p>يُجْمِلُ الْقُرْآنُ: ﴿ وَالَّذِي أَخْرَجَ الْمَرْعَى ﴾، ثُمَّ يَجِيءُ الْمُؤَلِّفُ بِسَرْدِ تَفْصِيلِيٍّ جَمَالِيٍّ: "بَذْرَةٌ... ثُمَّ جُذُورٌ... ثُمَّ سَاقٌ..." وَهَذَا أُسْلُوبُ التَّفْصِيلِ بَعْدَ الْإِجْمَالِ مِنْ أَجْمَلِ أَسَالِيبِ الْبَيَانِ.</p>
+
+      </div>
+    </section>
+
+    <!-- ══ 2b. BALAGHA DAQIQ ══ -->
+    <section class="article-card reveal" id="balagha-daqiq">
+      <div class="section-eyebrow">بَلَاغَةٌ دَقِيقَة</div>
+      <h2 class="section-title">🔍 الْجَانِبُ الْبَلَاغِيُّ الدَّقِيقُ</h2>
+      <div class="article-body">
+
+        <h4 class="micro-title">١. لِمَاذَا ﴿ اسْمَ رَبِّكَ ﴾ وَلَمْ يَقُلْ ﴿ رَبَّكَ ﴾ فَقَطْ؟</h4>
+        <p>الِاسْمُ هُنَا لَيْسَ زَائِداً، بَلْ هُوَ مَقْصُودٌ لِيَدُلَّ عَلَى أَنَّ التَّسْبِيحَ يَنْبَغِي أَنْ يَشْمَلَ أَسْمَاءَ اللَّهِ الْحُسْنَى كُلَّهَا وَصِفَاتِهِ الْعُلَا. وَذَهَبَ بَعْضُ الْمُفَسِّرِينَ إِلَى أَنَّ "الِاسْمَ" زَائِدٌ، لَكِنَّ التَّحْقِيقَ أَنَّهُ مَقْصُودٌ لِإِفَادَةِ تَعْظِيمِ أَسْمَاءِ اللَّهِ ذَاتِهَا.</p>
+
+        <h4 class="micro-title">٢. وَصْفُ الرَّبِّ بـ ﴿ الْأَعْلَى ﴾</h4>
+        <p>"الْأَعْلَى" صِيغَةُ تَفْضِيلٍ مِنْ "عَلَا يَعْلُو"، وَهِيَ تُفِيدُ الْعُلُوَّ الْمُطْلَقَ الَّذِي لَا مُشَارِكَةَ فِيهِ. وَوَضْعُهَا فِي نِهَايَةِ الْآيَةِ يُعْطِي إِيقَاعاً مَوْزُوناً وَيُرَسِّخُ مَعْنَى الْعَظَمَةِ الْإِلَهِيَّةِ فِي الذِّهْنِ.</p>
+
+        <h4 class="micro-title">٣. الْفَاءُ فِي ﴿ فَسَوَّى ﴾ وَ﴿ فَهَدَى ﴾</h4>
+        <p>الْفَاءُ هُنَا تُفِيدُ التَّعْقِيبَ وَالسُّرْعَةَ، أَيْ أَنَّ التَّسْوِيَةَ أَعْقَبَتِ الْخَلْقَ فَوْراً دُونَ فَاصِلٍ. وَهَذَا يُشِيرُ إِلَى الْكَمَالِ الْإِلَهِيِّ وَأَنَّ اللَّهَ لَا يَخْلُقُ نَاقِصاً ثُمَّ يُكَمِّلُ، بَلْ خَلْقُهُ مُتَسَاوٍ مُنْذُ لَحْظَتِهِ.</p>
+
+        <h4 class="micro-title">٤. ﴿ غُثَاءً أَحْوَى ﴾ — صُورَةٌ بَصَرِيَّةٌ مُرَكَّبَة</h4>
+        <p>"الْغُثَاءُ" مَا يَطْفُو عَلَى وَجْهِ الْمَاءِ مِنَ الزَّبَدِ وَالْقَشِّ. وَ"الْأَحْوَى" الشَّيْءُ الَّذِي اسْوَدَّ مِنَ الْقِدَمِ. فَالصُّورَةُ: نَبَاتٌ يَابِسٌ مُتَسَاقِطٌ مُسَوَّدٌ مِنَ الشَّمْسِ وَالزَّمَنِ. وَهَذِهِ صُورَةٌ بَصَرِيَّةٌ شَدِيدَةُ الْإِيحَاءِ بِفَنَاءِ الدُّنْيَا.</p>
+
+        <h4 class="micro-title">٥. الِانْتِقَالُ مِنَ الْمَشْهَدِ الْكَوْنِيِّ إِلَى الْمَشْهَدِ النَّبَاتِيِّ</h4>
+        <p>الِانْتِقَالُ مِنَ الْحَدِيثِ عَنِ الْكَوْنِ وَالنُّجُومِ إِلَى الْحَدِيثِ عَنِ الْمَرْعَى وَالْغُثَاءِ هُوَ انْتِقَالٌ مِنَ الْأَبْعَدِ إِلَى الْأَقْرَبِ، مِنَ الضَّخَامَةِ إِلَى الدِّقَّةِ، وَهَذَا يُعَلِّمُ أَنَّ قُدْرَةَ اللَّهِ تَشْمَلُ الْعَظِيمَ وَالْحَقِيرَ مَعاً.</p>
+
+      </div>
+    </section>
+
+    <!-- ══ 3. LUGHAWI ══ -->
+    <section class="article-card reveal" id="lughawi">
+      <div class="section-eyebrow">دِرَاسَةٌ لُغَوِيَّة</div>
+      <h2 class="section-title">📚 الْجَانِبُ اللُّغَوِيُّ</h2>
+      <div class="article-body">
+
+        <h3 class="sub-title" id="qiraat">الْقِرَاءَاتُ الْمُتَنَوِّعَةُ</h3>
+        <p>قَرَأَ الْجُمْهُورُ: ﴿ سَبِّحِ اسْمَ ﴾ بِكَسْرِ الْحَاءِ عَلَى أَنَّهَا حَرَكَةُ الْتِقَاءِ السَّاكِنَيْنِ. وَأَمَّا فِي قِرَاءَةِ الْوَصْلِ فَكَسْرُ الْحَاءِ وَاضِحٌ. وَقَرَأَ بَعْضُهُمْ بِالسُّكُونِ عَلَى أَصْلِ الْأَمْرِ. وَفِي سُورَةِ الْأَعْلَى وَرَدَ عَنِ النَّبِيِّ ﷺ أَنَّهُ كَانَ يَقْرَأُ فِي الصَّلَاةِ بِهَا، وَيَقُولُ عِنْدَ قَوْلِهِ: ﴿ سَبِّحِ اسْمَ رَبِّكَ الْأَعْلَى ﴾: "سُبْحَانَ رَبِّيَ الْأَعْلَى".</p>
+        <div class="green-box">
+          <strong>فَائِدَة:</strong> حَدِيثُ إِقْرَارِ النَّبِيِّ ﷺ لِقَوْلِ "سُبْحَانَ رَبِّيَ الْأَعْلَى" عِنْدَ تِلَاوَةِ هَذِهِ الْآيَةِ رَوَاهُ أَبُو دَاوُدَ وَغَيْرُهُ، وَمِنْهُ أُخِذَ الذِّكْرُ الْمَشْهُورُ فِي السُّجُودِ.
+        </div>
+
+        <h3 class="sub-title" id="sarf">الصَّرْفُ</h3>
+        <table class="irab-table">
+          <thead>
+            <tr><th>الْكَلِمَة</th><th>الْوَزْنُ الصَّرْفِيّ</th><th>الْجَذْرُ</th><th>النَّوْع</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="word-col">سَبِّحْ</td><td>فَعِّلْ</td><td>س ب ح</td><td>فِعْلُ أَمْرٍ مِنْ بَابِ التَّفْعِيل</td></tr>
+            <tr><td class="word-col">الْأَعْلَى</td><td>أَفْعَل</td><td>ع ل و</td><td>اسْمُ تَفْضِيل — مَنْقُوص</td></tr>
+            <tr><td class="word-col">خَلَقَ</td><td>فَعَلَ</td><td>خ ل ق</td><td>فِعْلٌ مَاضٍ ثُلَاثِيٌّ مُجَرَّد</td></tr>
+            <tr><td class="word-col">سَوَّى</td><td>فَعَّلَ</td><td>س و ي</td><td>فِعْلٌ مَاضٍ مِنْ بَابِ التَّفْعِيل — مُعْتَلُّ الآخِر</td></tr>
+            <tr><td class="word-col">قَدَّرَ</td><td>فَعَّلَ</td><td>ق د ر</td><td>فِعْلٌ مَاضٍ مِنْ بَابِ التَّفْعِيل</td></tr>
+            <tr><td class="word-col">هَدَى</td><td>فَعَلَ</td><td>ه د ي</td><td>فِعْلٌ مَاضٍ — مُعْتَلُّ الآخِر</td></tr>
+            <tr><td class="word-col">الْمَرْعَى</td><td>مَفْعَل</td><td>ر ع و</td><td>اسْمُ مَكَانٍ أَوْ مَصْدَرٌ مِيمِيٌّ</td></tr>
+            <tr><td class="word-col">غُثَاء</td><td>فُعَال</td><td>غ ث و</td><td>اسْمٌ جَامِدٌ عَلَى وَزْنِ فُعَال</td></tr>
+            <tr><td class="word-col">أَحْوَى</td><td>أَفْعَل</td><td>ح و ي</td><td>اسْمُ تَفْضِيلٍ أَوْ صِفَةٌ مُشَبَّهَة</td></tr>
+          </tbody>
+        </table>
+
+      </div>
+    </section>
+
+    <!-- ══ 4. MUSHTARAK ══ -->
+    <section class="article-card reveal" id="mushtarak">
+      <div class="section-eyebrow">مُشْتَرَكٌ لَفْظِيّ</div>
+      <h2 class="section-title">🔤 الْمُشْتَرَكُ اللَّفْظِيُّ</h2>
+      <div class="article-body">
+
+        <h4 class="micro-title">١. كَلِمَةُ "اسْم"</h4>
+        <p>الِاسْمُ مُشْتَرَكٌ بَيْنَ: (أ) التَّسْمِيَةِ اللُّغَوِيَّةِ لِلدَّلَالَةِ عَلَى الشَّيْءِ، (ب) الصِّفَةِ وَالنَّعْتِ كَمَا فِي "ذُو الِاسْمِ الْكَرِيمِ"، (ج) الذَّاتِ نَفْسِهَا كَمَا قَالَ بَعْضُ الْمُفَسِّرِينَ إِنَّ "اسْمَ" زَائِدٌ وَالتَّسْبِيحُ مُتَعَلِّقٌ بِالذَّاتِ. وَالرَّاجِحُ أَنَّهُ مَقْصُودٌ لِمَعْنَى الصِّفَاتِ وَالْأَسْمَاءِ الْحُسْنَى.</p>
+
+        <h4 class="micro-title">٢. كَلِمَةُ "الْأَعْلَى"</h4>
+        <p>تَحْتَمِلُ: (أ) الْعُلُوَّ الذَّاتِيَّ الْمُتَعَلِّقَ بِالْقَهْرِ وَالْغَلَبَةِ، (ب) الْعُلُوَّ الْمَكَانِيَّ بِمَعْنَى الْفَوْقِيَّةِ، (ج) الرِّفْعَةَ الْمَعْنَوِيَّةَ وَالتَّعَالِيَ عَنْ كُلِّ نَقْصٍ. وَالصَّحِيحُ أَنَّهَا تَشْمَلُ الثَّلَاثَةَ مَعاً.</p>
+
+        <h4 class="micro-title">٣. كَلِمَةُ "سَوَّى"</h4>
+        <p>تُشِيرُ إِلَى: (أ) تَسْوِيَةِ الْخِلْقَةِ وَإِعْدَادِهَا، (ب) التَّعْدِيلِ وَالِاتِّزَانِ، (ج) الْإِتْمَامِ وَالِاكْتِمَالِ، (د) الْمُسَاوَاةِ بَيْنَ الْأَعْضَاءِ وَتَوَازُنِهَا. وَكُلُّهَا مَعَانٍ تَجْتَمِعُ فِي دَلَالَةِ الْآيَةِ.</p>
+
+        <h4 class="micro-title">٤. كَلِمَةُ "هَدَى"</h4>
+        <p>الْهُدَى يَأْتِي لِمَعَانٍ مُتَعَدِّدَةٍ: (أ) الدَّلَالَةُ بِمَعْنَى الْإِرْشَادِ، (ب) الْإِلْهَامُ الْفِطْرِيُّ كَهِدَايَةِ الطَّيْرِ وَالنَّحْلِ، (ج) الْهُدَى الشَّرْعِيُّ كَهِدَايَةِ الْمُؤْمِنِ إِلَى الْإِيمَانِ، (د) التَّوْفِيقُ وَالْقَبُولُ. وَالْآيَةُ تَشْمَلُ الْجَمِيعَ.</p>
+
+      </div>
+    </section>
+
+    <!-- ══ 5. FURUQ ══ -->
+    <section class="article-card reveal" id="furuq">
+      <div class="section-eyebrow">فُرُوقٌ لُغَوِيَّة</div>
+      <h2 class="section-title">⚖️ الْفُرُوقُ اللُّغَوِيَّةُ وَالْمُعْجَمِيَّةُ</h2>
+      <div class="article-body">
+
+        <h3 class="sub-title">الْفُرُوقُ اللُّغَوِيَّة</h3>
+
+        <h4 class="micro-title">١. سَبَّحَ / قَدَّسَ / مَجَّدَ / عَظَّمَ</h4>
+        <div class="analysis-grid">
+          <div class="mini-card"><div class="mini-card-label">سَبَّحَ</div>نَفَى النَّقَائِصَ جَمِيعَهَا عَنِ اللَّهِ مَعَ إِثْبَاتِ الْكَمَالِ الْمُطْلَق</div>
+          <div class="mini-card"><div class="mini-card-label">قَدَّسَ</div>نَفَى التَّلَوُّثَ وَالدَّنَسَ الْمَعْنَوِيَّ — أَخَصُّ مِنَ التَّسْبِيح</div>
+          <div class="mini-card"><div class="mini-card-label">مَجَّدَ</div>أَثْبَتَ الشَّرَفَ وَالرِّفْعَةَ دُونَ التَّطَرُّقِ لِنَفْيِ النَّقَائِص</div>
+          <div class="mini-card"><div class="mini-card-label">عَظَّمَ</div>أَفَادَ الْإِقْرَارَ بِالْكِبَرِ وَالضَّخَامَةِ وَقَدْ يُقَالُ لِغَيْرِ اللَّه</div>
+        </div>
+
+        <h4 class="micro-title">٢. الرَّبُّ / الْإِلَهُ / اللَّه</h4>
+        <div class="analysis-grid">
+          <div class="mini-card"><div class="mini-card-label">اللَّه</div>عَلَمٌ عَلَى الذَّاتِ الْإِلَهِيَّةِ لَا يُطْلَقُ عَلَى غَيْرِهِ</div>
+          <div class="mini-card"><div class="mini-card-label">الرَّبّ</div>الْمَالِكُ الْمُرَبِّي الْمُدَبِّرُ — يُطْلَقُ فِي لُغَةِ الْعَرَبِ عَلَى السَّيِّدِ</div>
+          <div class="mini-card"><div class="mini-card-label">الْإِلَه</div>الْمَعْبُودُ — قَدْ يُطْلَقُ عَلَى الْمَعْبُودِ بِحَقٍّ أَوْ بَاطِل</div>
+          <div class="mini-card"><div class="mini-card-label">سِرُّ الِاخْتِيَار</div>اخْتِيَارُ "رَبِّكَ" يُفِيدُ الْعَلَاقَةَ الْخَاصَّةَ بَيْنَ الرَّبِّ وَالنَّبِيِّ ﷺ</div>
+        </div>
+
+        <h3 class="sub-title" id="furuq-mu3jam">الْفُرُوقُ الْمُعْجَمِيَّة</h3>
+
+        <h4 class="micro-title">٣. الْغُثَاء / الْحُطَام / الرَّمِيم / الرُّفَات</h4>
+        <table class="irab-table">
+          <thead><tr><th>الْكَلِمَة</th><th>الْمَعْنَى الدَّقِيق</th></tr></thead>
+          <tbody>
+            <tr><td class="word-col">الْغُثَاء</td><td>مَا يَطْفُو عَلَى وَجْهِ السَّيْلِ مِنَ الْقَشِّ وَالزَّبَدِ — أَشَدُّ تَحْقِيراً</td></tr>
+            <tr><td class="word-col">الْحُطَام</td><td>مَا تَكَسَّرَ وَتَفَتَّتَ — يُسْتَعْمَلُ لِلنَّبَاتِ عَامَّةً</td></tr>
+            <tr><td class="word-col">الرَّمِيم</td><td>مَا بَلِيَ وَانْمَحَقَ — يُسْتَعْمَلُ لِلْعِظَامِ غَالِباً</td></tr>
+            <tr><td class="word-col">الرُّفَات</td><td>مَا تَفَرَّقَ وَتَبَعَّثَرَ مِنَ الشَّيْءِ الْبَالِي</td></tr>
+          </tbody>
+        </table>
+        <p>اخْتِيَارُ الْقُرْآنِ لِـ"الْغُثَاءِ" دُونَ سِوَاهُ يُفِيدُ أَعْمَقَ دَرَجَاتِ الْهَوَانِ وَالزَّوَالِ.</p>
+
+        <h4 class="micro-title">٤. الْمَرْعَى / الزَّرْعُ / النَّبَات</h4>
+        <p><strong>الْمَرْعَى:</strong> مَا تَرْعَاهُ الدَّوَابُّ مِنَ النَّبَاتِ — يُشِيرُ إِلَى النِّعْمَةِ الْعَامَّةِ الشَّامِلَةِ. <strong>الزَّرْعُ:</strong> مَا يَزْرَعُهُ الْإِنْسَانُ بِجَهْدِهِ. <strong>النَّبَاتُ:</strong> أَعَمُّ وَأَشْمَل. وَاخْتِيَارُ "الْمَرْعَى" يُوحِي بِعَمَلِيَّةِ الْإِعَاشَةِ وَالرَّحْمَةِ الشَّامِلَةِ.</p>
+
+      </div>
+    </section>
+
+    <!-- ══ 6. ADABI ══ -->
+    <section class="article-card reveal" id="adabi">
+      <div class="section-eyebrow">تَحْلِيلٌ أَدَبِيّ</div>
+      <h2 class="section-title">✨ الْجَانِبُ الْأَدَبِيُّ</h2>
+      <div class="article-body">
+
+        <h3 class="sub-title">أُسْلُوبُ الْمَقَالِ الْأَدَبِيِّ</h3>
+        <p>يَنْتَمِي هَذَا الْمَقَالُ إِلَى جِنْسِ <strong>الْمَقَالَةِ الدِّينِيَّةِ الْأَدَبِيَّةِ التَّأَمُّلِيَّةِ</strong>، وَهِيَ جِنْسٌ أَدَبِيٌّ يَجْمَعُ بَيْنَ التَّفْسِيرِ وَالشِّعْرِيَّةِ النَّثْرِيَّةِ. وَيَتَمَيَّزُ بـ:</p>
+
+        <div class="analysis-grid">
+          <div class="mini-card"><div class="mini-card-label">الْإِيقَاعُ الصَّوْتِيّ</div>تَكْرَارُ "ثُمَّ..." يُوَلِّدُ إِيقَاعاً تَصَاعُدِيًّا يُحَاكِي نُمُوَّ النَّبَات</div>
+          <div class="mini-card"><div class="mini-card-label">الْجُمَلُ الْقَصِيرَة</div>تَتَرَى كَالنَّبَضَاتِ تُوَلِّدُ إِيقَاعاً مُتَسَارِعاً يَعْكِسُ دَهْشَةَ التَّأَمُّل</div>
+          <div class="mini-card"><div class="mini-card-label">التَّصْوِيرُ الْحِسِّيّ</div>عِطْرٌ يَمْلَأُ الْأَجْوَاءَ، أَغْصَانٌ تَتَرَاقَصُ مَعَ النَّسِيم — صُوَرٌ حِسِّيَّةٌ مُتَكَامِلَة</div>
+          <div class="mini-card"><div class="mini-card-label">التَّدَرُّجُ الدَّرَامِيّ</div>الِانْتِقَالُ مِنَ النَّمَاءِ إِلَى الزَّوَالِ يُوَلِّدُ تَوَتُّراً دَرَامِيًّا مَقْصُودًا</div>
+        </div>
+
+        <h3 class="sub-title">الصُّوَرُ الْأَدَبِيَّةُ الْبَارِزَة</h3>
+
+        <h4 class="micro-title">الِاسْتِعَارَةُ التَّصْرِيحِيَّة</h4>
+        <p>"يَبْقَى الْقَلْبُ مُعَلَّقاً" — اسْتِعَارَةٌ تَجْعَلُ الْقَلْبَ كَشَيْءٍ مُعَلَّقٍ يَتَدَلَّى نَحْوَ اللَّهِ.</p>
+
+        <h4 class="micro-title">التَّجْسِيمُ وَالتَّشْخِيص</h4>
+        <p>"أَغْصَانٌ تَتَرَاقَصُ مَعَ النَّسِيمِ" — الرَّقْصُ فِعْلٌ إِنْسَانِيٌّ أُسْنِدَ إِلَى الْأَغْصَانِ وَهَذَا تَشْخِيصٌ جَمِيل.</p>
+
+        <h4 class="micro-title">التَّرَاكُمُ التَّصَاعُدِيُّ — Climax</h4>
+        <p>الْجُمَلُ الْقَصِيرَةُ الْمُتَرَاكِمَةُ "بَذْرَةٌ... ثُمَّ جُذُورٌ... ثُمَّ سَاقٌ..." تُوَلِّدُ أَثَراً تَصَاعُدِيًّا يَبْلُغُ ذِرْوَتَهُ فِي "ثُمَّ جَمَالٌ يَبْهَرُ الْعُيُونَ" قَبْلَ أَنْ يَنْقَلِبَ فَجْأَةً إِلَى "فَجَعَلَهُ غُثَاءً أَحْوَى" — وَهَذَا أُسْلُوبُ الذِّرْوَةِ وَالِانْكِسَارِ فِي الْأَدَبِ.</p>
+
+      </div>
+    </section>
+
+    <!-- ══ 7. IDAH ══ -->
+    <section class="article-card reveal" id="idah">
+      <div class="section-eyebrow">إِيضَاحٌ</div>
+      <h2 class="section-title">💡 الْإِيضَاحُ اللُّغَوِيُّ وَالْبَلَاغِيُّ</h2>
+      <div class="article-body">
+
+        <h4 class="micro-title">١. مَا مَعْنَى "رَبِّكَ" بِالْكَافِ؟</h4>
+        <p>الْكَافُ ضَمِيرُ الْخِطَابِ الْمُتَّصِلُ — وَالْمُخَاطَبُ النَّبِيُّ ﷺ. وَلَكِنَّ الْخِطَابَ يَشْمَلُ كُلَّ مُسْلِمٍ مِنْ بَابِ التَّغْلِيبِ وَالتَّشْرِيفِ، إِذِ الرَّبُّ رَبُّ الْجَمِيعِ.</p>
+
+        <h4 class="micro-title">٢. دَلَالَةُ الْفِعْلِ الْمُضَارِعِ فِي مَعْرِضِ الْمَاضِي</h4>
+        <p>﴿ قَدَّرَ فَهَدَى ﴾ فِعْلٌ مَاضٍ لَكِنَّ مَعْنَاهُ مُسْتَمِرٌّ إِلَى الْأَبَدِ — فَاللَّهُ لَمْ يَنْتَهِ مِنَ التَّقْدِيرِ، بَلِ الْمَاضِي هُنَا يُفِيدُ تَحَقُّقَ الْوُقُوعِ وَثُبُوتَهُ.</p>
+
+        <h4 class="micro-title">٣. الْجَمْعُ بَيْنَ الْكَوْنِيِّ وَالتَّشْرِيعِيّ</h4>
+        <p>الْهُدَى فِي ﴿ قَدَّرَ فَهَدَى ﴾ يَجْمَعُ بَيْنَ الْهِدَايَةِ الْكَوْنِيَّةِ (هِدَايَةُ الطَّيْرِ وَالنَّحْلِ) وَالْهِدَايَةِ الشَّرْعِيَّةِ (هِدَايَةُ الْقُلُوبِ إِلَى الْإِيمَانِ)، وَهَذَا جَمْعٌ لَطِيفٌ يُشِيرُ إِلَى أَنَّ كِلَيْهِمَا مِنَ اللَّهِ.</p>
+
+      </div>
+    </section>
+
+    <!-- ══ 8. SIYAQ ══ -->
+    <section class="article-card reveal" id="siyaq">
+      <div class="section-eyebrow">تَرَابُطُ السِّيَاقَات</div>
+      <h2 class="section-title">🔗 تَرَابُطُ الْآيَاتِ وَسِيَاقَاتِهَا</h2>
+      <div class="article-body">
+
+        <h3 class="sub-title">أَوَّلاً: الصِّلَةُ بِالسُّورَةِ قَبْلَهَا — سُورَةُ الطَّارِق</h3>
+        <p>خُتِمَتْ سُورَةُ الطَّارِقِ بِقَوْلِهِ تَعَالَى: ﴿ إِنَّهُ عَلَى رَجْعِهِ لَقَادِرٌ ﴾ مُؤَكِّدَةً الْقُدْرَةَ الْإِلَهِيَّةَ عَلَى الْبَعْثِ. وَجَاءَتْ سُورَةُ الْأَعْلَى مُبَاشَرَةً بِالتَّسْبِيحِ لِهَذَا الرَّبِّ الْقَادِرِ. وَهَذَا تَرْتِيبٌ مُتَنَاسِقٌ يُؤَكِّدُ أَنَّ الرَّدَّ عَلَى الْجَحُودِ هُوَ التَّسْبِيحُ وَالتَّعْظِيم.</p>
+
+        <h3 class="sub-title">ثَانِياً: الصِّلَةُ بِالسُّورَةِ بَعْدَهَا — سُورَةُ الْغَاشِيَة</h3>
+        <p>فُتِحَتْ سُورَةُ الْغَاشِيَةِ بِمَشْهَدِ الْقِيَامَةِ: ﴿ هَلْ أَتَاكَ حَدِيثُ الْغَاشِيَةِ ﴾، وَقَدْ مَهَّدَتْ سُورَةُ الْأَعْلَى لِهَذَا بِتَصْوِيرِ فَنَاءِ الدُّنْيَا ﴿ فَجَعَلَهُ غُثَاءً أَحْوَى ﴾، ثُمَّ انْتَقَلَتِ الْغَاشِيَةُ إِلَى مَا بَعْدَ الْفَنَاءِ. فَالسُّوَرُ تَتَكَامَلُ فِي رَسْمِ الصُّورَةِ الشَّامِلَة.</p>
+
+        <h3 class="sub-title">ثَالِثاً: الصِّلَةُ بِالْآيَاتِ الْأُخْرَى</h3>
+        <div class="green-box">
+          <p>﴿ أَخْرَجَ الْمَرْعَى ﴾ يَرْتَبِطُ بـ ﴿ وَأَنْزَلَ مِنَ السَّمَاءِ مَاءً فَأَخْرَجَ بِهِ مِنَ الثَّمَرَاتِ ﴾ [الْبَقَرَة: 22]</p>
+          <p>﴿ فَجَعَلَهُ غُثَاءً أَحْوَى ﴾ يَرْتَبِطُ بـ ﴿ وَاضْرِبْ لَهُمْ مَثَلَ الْحَيَاةِ الدُّنْيَا كَمَاءٍ أَنْزَلْنَاهُ مِنَ السَّمَاءِ ﴾ [الْكَهْف: 45]</p>
+          <p>﴿ قَدَّرَ فَهَدَى ﴾ يَرْتَبِطُ بـ ﴿ وَأَوْحَى رَبُّكَ إِلَى النَّحْلِ ﴾ [النَّحْل: 68] — وَهِيَ الصُّورَةُ ذَاتُهَا بِالنَّحْلِ</p>
+          <p>﴿ سَبِّحِ اسْمَ رَبِّكَ الْأَعْلَى ﴾ تَرْتَبِطُ بِـ ﴿ سَبَّحَ لِلَّهِ مَا فِي السَّمَاوَاتِ وَالْأَرْضِ ﴾ [الْحَدِيد: 1] — التَّسْبِيحُ الْكَوْنِيُّ الشَّامِل</p>
+        </div>
+
+        <h3 class="sub-title">رَابِعاً: الصِّلَةُ بِحَدِيثِ "سُبْحَانَ رَبِّيَ الْأَعْلَى"</h3>
+        <p>الصِّلَةُ الْمُبَاشِرَةُ بِذِكْرِ السُّجُودِ فِي الصَّلَاةِ تُشِيرُ إِلَى أَنَّ هَذِهِ الْآيَةَ لَيْسَتْ مَحْصُورَةً فِي التِّلَاوَةِ بَلْ تَمْتَدُّ إِلَى الْعِبَادَةِ الْيَوْمِيَّة، وَهَذَا دَلِيلٌ عَلَى الصِّلَةِ الْعَمِيقَةِ بَيْنَ آيَاتِ الْقُرْآنِ وَشَعَائِرِ الْإِسْلَام.</p>
+
+      </div>
+    </section>
+
+    <!-- ══ 9. NAWU ══ -->
+    <section class="article-card reveal" id="nawu">
+      <div class="section-eyebrow">تَصْنِيفُ الْآيَة</div>
+      <h2 class="section-title">📋 نَوْعُ الْآيَةِ وَتَصْنِيفُهَا</h2>
+      <div class="article-body">
+
+        <div class="tag-row">
+          <span class="tag gold">عَقِيدَة</span>
+          <span class="tag gold">عِبَادَة</span>
+          <span class="tag green">إِخْبَار</span>
+          <span class="tag green">تَذْكِير</span>
+          <span class="tag">تَرْبِيَة</span>
+        </div>
+
+        <h4 class="micro-title">أَوَّلاً: آيَةُ عَقِيدَة</h4>
+        <p>﴿ سَبِّحِ اسْمَ رَبِّكَ الْأَعْلَى ﴾ آيَةٌ عَقَدِيَّةٌ فِي جَوْهَرِهَا لِأَنَّهَا تُقَرِّرُ تَنْزِيهَ اللَّهِ عَنِ النَّقَائِصِ — وَهَذَا أَصْلٌ مِنْ أُصُولِ عِلْمِ الْعَقِيدَة.</p>
+
+        <h4 class="micro-title">ثَانِياً: آيَةُ عِبَادَة</h4>
+        <p>هِيَ أَيْضاً آيَةُ عِبَادَةٍ لِأَنَّهَا تَأْمُرُ بِالتَّسْبِيحِ الَّذِي هُوَ ذِكْرٌ وَعِبَادَةٌ مُسْتَمِرَّة. وَمِنْهَا أُخِذَ ذِكْرُ السُّجُودِ "سُبْحَانَ رَبِّيَ الْأَعْلَى".</p>
+
+        <h4 class="micro-title">ثَالِثاً: آيَةُ إِخْبَار</h4>
+        <p>الْآيَاتُ ﴿ الَّذِي خَلَقَ فَسَوَّى ﴾ وَ﴿ وَالَّذِي قَدَّرَ فَهَدَى ﴾ وَ﴿ وَالَّذِي أَخْرَجَ الْمَرْعَى ﴾ آيَاتُ إِخْبَارٍ بِأَفْعَالِ اللَّهِ الدَّالَّةِ عَلَى قُدْرَتِهِ وَحِكْمَتِهِ.</p>
+
+        <h4 class="micro-title">رَابِعاً: لَيْسَ فِيهَا وَعِيد</h4>
+        <p>هَذِهِ الْآيَاتُ لَيْسَتْ مِنْ آيَاتِ الْوَعِيدِ الصَّرِيحِ وَلَا مِنَ الْأَحْكَامِ التَّشْرِيعِيَّةِ التَّفْصِيلِيَّةِ، بَلْ هِيَ مِنَ الْآيَاتِ التَّأْسِيسِيَّةِ لِلْعَقِيدَةِ وَالتَّذْكِيرِيَّةِ لِقُدْرَةِ اللَّه.</p>
+
+      </div>
+    </section>
+
+    <!-- ══ 10. HUKM ══ -->
+    <section class="article-card reveal" id="hukm">
+      <div class="section-eyebrow">الْحُكْمُ الشَّرْعِيّ</div>
+      <h2 class="section-title">⚖️ هَلْ نَسْتَطِيعُ أَخْذَ حُكْمٍ شَرْعِيٍّ؟</h2>
+      <div class="article-body">
+
+        <div class="green-box">
+          <strong>نَعَمْ</strong> — وَأَبْرَزُ الْأَحْكَامِ الشَّرْعِيَّةِ الْمُسْتَنْبَطَةِ مِنْ هَذِهِ الْآيَاتِ:
+        </div>
+
+        <h4 class="micro-title">١. اسْتِحْبَابُ قَوْلِ "سُبْحَانَ رَبِّيَ الْأَعْلَى" فِي السُّجُودِ</h4>
+        <p>اسْتَدَلَّ جُمْهُورُ الْعُلَمَاءِ بِهَذِهِ الْآيَةِ عَلَى سُنِّيَّةِ قَوْلِ "سُبْحَانَ رَبِّيَ الْأَعْلَى" فِي السُّجُودِ، وَذَهَبَ بَعْضُهُمْ إِلَى الْوُجُوبِ. وَالدَّلِيلُ حَدِيثُ عُقْبَةَ بْنِ عَامِرٍ وَغَيْرِهِ أَنَّ النَّبِيَّ ﷺ قَالَ: "اجْعَلُوهَا فِي سُجُودِكُمْ".</p>
+
+        <h4 class="micro-title">٢. وُجُوبُ تَعْلِيمِ النَّاسِ أَسْمَاءَ اللَّهِ</h4>
+        <p>مِنَ الْآيَةِ يُسْتَفَادُ أَنَّ تَعْلِيمَ النَّاسِ أَسْمَاءَ اللَّهِ وَصِفَاتِهِ مِنَ الْوَاجِبَاتِ الْكِفَائِيَّةِ، بَلْ إِنَّ مِنْ أَعَمِّ أَنْوَاعِ التَّسْبِيحِ نَشْرَ مَعْرِفَةِ اللَّهِ فِي النَّاس.</p>
+
+        <h4 class="micro-title">٣. الزُّهْدُ فِي الدُّنْيَا</h4>
+        <p>مِنْ ﴿ فَجَعَلَهُ غُثَاءً أَحْوَى ﴾ يُسْتَفَادُ الدَّلِيلُ الشَّرْعِيُّ عَلَى مَشْرُوعِيَّةِ الزُّهْدِ فِي زَخَارِفِ الدُّنْيَا وَعَدَمِ الِاغْتِرَارِ بِهَا.</p>
+
+        <h4 class="micro-title">٤. الِاعْتِبَارُ بِمَشَاهِدِ الطَّبِيعَة</h4>
+        <p>يُسْتَفَادُ مِنَ الْآيَاتِ الْأَمْرُ بِالتَّفَكُّرِ وَالنَّظَرِ فِي مَخْلُوقَاتِ اللَّهِ كَمَا أَمَرَ بِهِ الْقُرْآنُ فِي مَوَاضِعَ عَدِيدَةٍ.</p>
+
+      </div>
+    </section>
+
+    <!-- ══ 11. I'RAB ══ -->
+    <section class="article-card reveal" id="irab">
+      <div class="section-eyebrow">إِعْرَابٌ</div>
+      <h2 class="section-title">🔬 إِعْرَابُ الْآيَاتِ</h2>
+      <div class="article-body">
+
+        <div class="ayah-block" style="font-size:1.4rem;">﴿ سَبِّحِ اسْمَ رَبِّكَ الْأَعْلَى ﴾</div>
+        <table class="irab-table">
+          <thead><tr><th>الْكَلِمَة</th><th>الْإِعْرَاب</th></tr></thead>
+          <tbody>
+            <tr><td class="word-col">سَبِّحِ</td><td>فِعْلُ أَمْرٍ مَبْنِيٌّ عَلَى السُّكُونِ، وَالضَّمِيرُ الْمُسْتَتِرُ وُجُوباً "أَنْتَ" فَاعِلُهُ. وَالْكَسْرَةُ لِالْتِقَاءِ السَّاكِنَيْن</td></tr>
+            <tr><td class="word-col">اسْمَ</td><td>مَفْعُولٌ بِهِ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ، وَهُوَ مُضَافٌ</td></tr>
+            <tr><td class="word-col">رَبِّكَ</td><td>مُضَافٌ إِلَيْهِ مَجْرُورٌ وَعَلَامَةُ جَرِّهِ الْكَسْرَةُ، وَهُوَ مُضَافٌ وَالْكَافُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْه</td></tr>
+            <tr><td class="word-col">الْأَعْلَى</td><td>نَعْتٌ لِـ"رَبِّكَ" مَجْرُورٌ وَعَلَامَةُ جَرِّهِ الْكَسْرَةُ الْمُقَدَّرَةُ عَلَى الْأَلِفِ الْمَقْصُورَةِ مَنِعَ مِنْ ظُهُورِهَا التَّعَذُّرُ</td></tr>
+          </tbody>
+        </table>
+
+        <div class="ayah-block" style="font-size:1.4rem; margin-top:1.5rem;">﴿ الَّذِي خَلَقَ فَسَوَّى ﴾</div>
+        <table class="irab-table">
+          <thead><tr><th>الْكَلِمَة</th><th>الْإِعْرَاب</th></tr></thead>
+          <tbody>
+            <tr><td class="word-col">الَّذِي</td><td>اسْمٌ مَوْصُولٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ جَرٍّ نَعْتاً لِـ"رَبِّكَ" (أَوْ فِي مَحَلِّ رَفْعٍ خَبَرُ مُبْتَدَأٍ مَحْذُوفٍ)</td></tr>
+            <tr><td class="word-col">خَلَقَ</td><td>فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ "هُوَ". وَالْجُمْلَةُ صِلَةُ الْمَوْصُول</td></tr>
+            <tr><td class="word-col">فَسَوَّى</td><td>الْفَاءُ عَاطِفَةٌ تُفِيدُ التَّعْقِيبَ. "سَوَّى" فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ الْمُقَدَّرِ عَلَى الْأَلِفِ، وَالْفَاعِلُ مُسْتَتِر</td></tr>
+          </tbody>
+        </table>
+
+        <div class="ayah-block" style="font-size:1.4rem; margin-top:1.5rem;">﴿ وَالَّذِي قَدَّرَ فَهَدَى ﴾</div>
+        <table class="irab-table">
+          <thead><tr><th>الْكَلِمَة</th><th>الْإِعْرَاب</th></tr></thead>
+          <tbody>
+            <tr><td class="word-col">وَالَّذِي</td><td>الْوَاوُ عَاطِفَةٌ. "الَّذِي" اسْمٌ مَوْصُولٌ مَعْطُوفٌ عَلَى "الَّذِي" السَّابِق</td></tr>
+            <tr><td class="word-col">قَدَّرَ</td><td>فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَفَاعِلُهُ مُسْتَتِرٌ. الْجُمْلَةُ صِلَةُ الْمَوْصُول</td></tr>
+            <tr><td class="word-col">فَهَدَى</td><td>الْفَاءُ عَاطِفَةٌ. "هَدَى" فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ الْمُقَدَّرِ، وَفَاعِلُهُ مُسْتَتِر</td></tr>
+          </tbody>
+        </table>
+
+        <div class="ayah-block" style="font-size:1.4rem; margin-top:1.5rem;">﴿ وَالَّذِي أَخْرَجَ الْمَرْعَى ﴾</div>
+        <table class="irab-table">
+          <thead><tr><th>الْكَلِمَة</th><th>الْإِعْرَاب</th></tr></thead>
+          <tbody>
+            <tr><td class="word-col">أَخْرَجَ</td><td>فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْح، وَفَاعِلُهُ مُسْتَتِر. وَهُوَ فِعْلٌ مُتَعَدٍّ</td></tr>
+            <tr><td class="word-col">الْمَرْعَى</td><td>مَفْعُولٌ بِهِ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الْمُقَدَّرَةُ عَلَى الْأَلِفِ الْمَقْصُورَةِ</td></tr>
+          </tbody>
+        </table>
+
+        <div class="ayah-block" style="font-size:1.4rem; margin-top:1.5rem;">﴿ فَجَعَلَهُ غُثَاءً أَحْوَى ﴾</div>
+        <table class="irab-table">
+          <thead><tr><th>الْكَلِمَة</th><th>الْإِعْرَاب</th></tr></thead>
+          <tbody>
+            <tr><td class="word-col">فَجَعَلَهُ</td><td>الْفَاءُ عَاطِفَةٌ. "جَعَلَ" فِعْلٌ مَاضٍ مُتَعَدٍّ إِلَى مَفْعُولَيْنِ. وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ أَوَّل</td></tr>
+            <tr><td class="word-col">غُثَاءً</td><td>مَفْعُولٌ بِهِ ثَانٍ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ تَنْوِينُ الْفَتْح</td></tr>
+            <tr><td class="word-col">أَحْوَى</td><td>نَعْتٌ لِـ"غُثَاءً" مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الْمُقَدَّرَةُ عَلَى الْأَلِفِ الْمَقْصُورَةِ</td></tr>
+          </tbody>
+        </table>
+
+      </div>
+    </section>
+
+    <!-- ══ 12. NAFSIYY ══ -->
+    <section class="article-card reveal" id="nafsiyy">
+      <div class="section-eyebrow">تَدَبُّرٌ نَفْسِيٌّ وَتَرْبَوِيّ</div>
+      <h2 class="section-title">🌱 الْجَانِبُ النَّفْسِيُّ وَالتَّرْبَوِيُّ</h2>
+      <div class="article-body">
+
+        <h3 class="sub-title">أَوَّلاً: أَثَرُ التَّسْبِيحِ فِي النَّفْسِ</h3>
+        <p>حِينَ يُدَاوِمُ الْإِنْسَانُ عَلَى التَّسْبِيحِ الْحَقِيقِيِّ الْمَصْحُوبِ بِالتَّأَمُّلِ، يَتَرَتَّبُ عَلَيْهِ:</p>
+        <div class="analysis-grid">
+          <div class="mini-card"><div class="mini-card-label">الطُّمَأْنِينَة</div>لِأَنَّهُ يُدْرِكُ أَنَّ الرَّزَّاقَ هُوَ اللَّهُ وَحْدَه، فَيَزُولُ الْقَلَقُ عَلَى الرِّزْق</div>
+          <div class="mini-card"><div class="mini-card-label">الرِّضَا</div>لِأَنَّهُ يُدْرِكُ أَنَّ الْحَكِيمَ هُوَ الَّذِي يُقَدِّرُ، فَيَرْضَى بِالْقَضَاء</div>
+          <div class="mini-card"><div class="mini-card-label">الرَّجَاء</div>لِأَنَّهُ يُدْرِكُ أَنَّ الْغَفُورَ يَسَعُهُ فَضْلُهُ مَهْمَا أَذْنَب</div>
+          <div class="mini-card"><div class="mini-card-label">الزُّهْد</div>لِأَنَّهُ يُدْرِكُ أَنَّ الدُّنْيَا غُثَاءٌ زَائِلٌ فَلَا يَتَعَلَّقُ بِهَا</div>
+        </div>
+
+        <h3 class="sub-title">ثَانِياً: مَنْهَجُ التَّرْبِيَةِ بِالتَّأَمُّلِ</h3>
+        <p>يُقَدِّمُ الْمَقَالُ نَمُوذَجاً تَرْبَوِيًّا فَرِيداً: تَعْلِيمُ الطِّفْلِ وَالنَّاشِئِ أَنْ يُحَوِّلَ كُلَّ مَشْهَدٍ طَبِيعِيٍّ إِلَى تَسْبِيحٍ. السَّمَاءُ سَبِّحْ. الزَّهْرَةُ سَبِّحْ. الطِّفْلُ الْمَوْلُودُ سَبِّحْ. وَهَذَا بِنَاءٌ تَرْبَوِيٌّ يَصِلُ بَيْنَ الْحِسِّيِّ وَالْإِيمَانِيِّ.</p>
+
+        <h3 class="sub-title">ثَالِثاً: عِلَاجُ الشُّعُورِ بِالْعَظَمَةِ الذَّاتِيَّة</h3>
+        <p>الْإِنْسَانُ حِينَ يُصَابُ بِالْغُرُورِ وَالْكِبْرِ يَكْفِيهِ أَنْ يَتَأَمَّلَ مَشْهَدَ ﴿ فَجَعَلَهُ غُثَاءً أَحْوَى ﴾ — فَكُلُّ قُوَّةٍ وَكُلُّ جَمَالٍ وَكُلُّ مَجْدٍ بَشَرِيٍّ إِلَى زَوَالٍ. وَهَذَا عِلَاجٌ نَفْسِيٌّ نَبَوِيٌّ لِدَاءِ الْغُرُورِ.</p>
+
+        <h3 class="sub-title">رَابِعاً: بِنَاءُ الِانْتِمَاءِ — مَنْ نَتَعَلَّقُ بِه؟</h3>
+        <p>الْخَاتِمَةُ التَّرْبَوِيَّةُ لِلْمَقَالِ هِيَ السُّؤَالُ الْوُجُودِيُّ الْكُبْرَى: مَنْ يَنْبَغِي أَنْ يَتَعَلَّقَ بِهِ الْقَلْبُ؟ وَالْإِجَابَةُ: بِمَنْ لَا يَتَغَيَّرُ، لَا يَفْنَى، لَا يَذْبُلُ، لَا يَشِيخُ، لَا يَزُولُ مُلْكُهُ — وَهُوَ اللَّهُ وَحْدَه. وَهَذَا هُوَ الْأَسَاسُ النَّفْسِيُّ لِلسَّعَادَةِ الْحَقِيقِيَّة.</p>
+
+        <h3 class="sub-title">خَامِساً: الذَّكَاءُ الرُّوحِيُّ — Spiritual Intelligence</h3>
+        <p>يُؤَسِّسُ الْمَقَالُ لِمَا يُعْرَفُ فِي عِلْمِ النَّفْسِ الْحَدِيثِ بِـ"الذَّكَاءِ الرُّوحِيِّ" وَهُوَ قُدْرَةُ الْإِنْسَانِ عَلَى إِيجَادِ الْمَعْنَى الْأَعْمَقِ لِلْأَحْدَاثِ وَتَجَاوُزِ الظَّاهِرِ إِلَى الدَّلَالَةِ — وَهَذَا مَا يَفْعَلُهُ التَّأَمُّلُ الْقُرْآنِيُّ بِالنَّفْسِ الْبَشَرِيَّة.</p>
+
+      </div>
+    </section>
+
+    <!-- ══ AUTHOR ══ -->
+    <div class="reveal" id="author">
+      <div class="author-bio">
+        <div class="author-avatar">ع</div>
+        <div>
+          <div class="author-name">الشَّيْخُ عَلِيُّ خَلِيلٍ عَبَّاسٍ السَّلْجُوقِيُّ التُّرْكَمَانِيُّ الليلاني</div>
+          <div class="author-desc">
+            بَاحِثٌ مُتَخَصِّصٌ فِي عُلُومِ الْقُرْآنِ الْكَرِيمِ وَالتَّدَبُّرِ الْمُعَاصِرِ لِآيَاتِهِ، مَوْلُودٌ فِي الْعِرَاقِ سَنَةَ 1970م. يَتَمَيَّزُ مَنْهَجُهُ بِالْعُمْقِ التَّفْسِيرِيِّ الْمُلْتَزِمِ بِضَوَابِطِ الْقُرْآنِ وَالسُّنَّةِ النَّبَوِيَّةِ، مَعَ الرَّبْطِ الْحَيِّ بَيْنَ النَّصِّ وَمُسْتَجَدَّاتِ الْعَصْرِ. شَمِلَتْ دِرَاسَاتُهُ عِلْمَ الْحَدِيثِ مُرَكِّزاً عَلَى أَحَادِيثِ الْفِتَنِ وَإِخْبَارَاتِ النَّبِيِّ ﷺ. وَفَّقَهُ اللَّهُ تَعَالَى فِيمَا قَدَّمَ لِخِدْمَةِ كِتَابِهِ الْكَرِيمِ.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  // Reading progress bar
+  window.addEventListener('scroll', () => {
+    const doc = document.documentElement;
+    const scrollTop = doc.scrollTop || document.body.scrollTop;
+    const scrollHeight = doc.scrollHeight - doc.clientHeight;
+    const pct = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+    document.getElementById('readingBar').style.width = pct + '%';
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  reveals.forEach(r => obs.observe(r));
+
+  // Active TOC highlight
+  const sections = document.querySelectorAll('[id]');
+  const tocLinks = document.querySelectorAll('.toc-list a');
+
+  const tocObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        tocLinks.forEach(a => {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  sections.forEach(s => tocObs.observe(s));
+</script>
+</body>
+</html>
